@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --bg: #121214;
+    --card: #1c1c1f;
+    --text: #f4f4f6;
+    --muted: #8e8e93;
+    --accent: #3b82f6;
+    --accent-bg: rgba(59, 130, 246, 0.15);
+    --border: rgba(255, 255, 255, 0.08);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --muted: #6e6e73;
+      --accent: #2563eb;
+      --accent-bg: rgba(37, 99, 235, 0.1);
+      --border: rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .day-title {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: var(--accent-bg);
+    color: var(--accent);
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  .tab {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .lessons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+
+  .lessons-list::-webkit-scrollbar {
+    width: 3px;
+  }
+  .lessons-list::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+  }
+
+  .lesson {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    border-radius: 10px;
+    gap: 10px;
+    transition: 0.2s;
+  }
+
+  .lesson.current {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+  }
+
+  .lesson.past {
+    opacity: 0.55;
+  }
+
+  .num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    width: 14px;
+    text-align: center;
+  }
+
+  .lesson.current .num {
+    color: var(--accent);
+  }
+
+  .info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .subject {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .time {
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lesson.current .time {
+    color: var(--accent);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="day-title" id="dayTitle">Расписание</div>
+  <div class="status-badge" id="statusBadge">Загрузка...</div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab" data-day="1">Пн</button>
+  <button class="tab" data-day="2">Вт</button>
+  <button class="tab" data-day="3">Ср</button>
+  <button class="tab" data-day="4">Чт</button>
+  <button class="tab" data-day="5">Пт</button>
+</div>
+
+<div class="lessons-list" id="lessons
